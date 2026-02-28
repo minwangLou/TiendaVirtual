@@ -1,0 +1,39 @@
+﻿@model IEnumerable<TiendaVirtual.Models.Producto>
+
+<h2 class="text-center" style="margin-bottom: 30px;">Catálogo de Productos</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 col-sm-6">
+            <div class="producto-card">
+
+                @if (!string.IsNullOrEmpty(item.Imagen))
+                {
+                    // Busca la foto en la carpeta Content/Images donde el controlador la guardó
+                    string rutaImagen = item.Imagen.StartsWith("http") ? item.Imagen : Url.Content("~/Content/Images/" + item.Imagen);
+
+                    <img src="@rutaImagen" class="producto-img" style="max-height: 200px; object-fit: contain; width: 100%; margin-bottom: 15px;" alt="@item.Nombre" />
+                }
+                else
+                {
+                    <img src="https://via.placeholder.com/200?text=Sin+Imagen" class="producto-img" style="max-height: 200px; object-fit: contain; width: 100%; margin-bottom: 15px;" />
+                }
+
+                <h4>@item.Nombre</h4>
+                <div class="precio-tag">@item.Precio.ToString("c")</div>
+
+                @if (item.Cantidad > 0)
+                {
+                    <p class="text-muted">Stock disponible: @item.Cantidad</p>
+                    @Html.ActionLink("🛒 Añadir al Carrito", "Agregar", "CarritoCompra", new { productoId = item.Id }, new { @class = "btn btn-success btn-block" })
+                }
+                else
+                {
+                    <p><span class="badge-agotado">Agotado temporalmente</span></p>
+                    <button class="btn btn-default btn-block" disabled>No disponible</button>
+                }
+            </div>
+        </div>
+    }
+</div>

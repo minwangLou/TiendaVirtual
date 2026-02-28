@@ -1,0 +1,13 @@
+﻿@model TiendaVirtual.Models.Pedido
+<div class="jumbotron text-center" style="margin-top: 50px;">
+    <h1 class="display-4" style="color: green;">¡Gracias por tu compra!</h1>
+    <p class="lead">Tu pedido ha sido procesado correctamente.</p>
+    <hr class="my-4">
+    <p>
+        <strong>Número de Pedido:</strong> #@Model.Id <br />
+        <strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy HH:mm") <br />
+        <strong>Total Pagado:</strong> @Model.PrecioTotal.ToString("c")
+    </p>
+    <br />
+    @Html.ActionLink("Volver a la Tienda", "Index", "Productos", null, new { @class = "btn btn-primary btn-lg" })
+</div>

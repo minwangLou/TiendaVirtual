@@ -1,0 +1,72 @@
+﻿@model TiendaVirtual.Models.CarritoCompra
+
+<h2 class="mb-4">🛒 Tu Carrito de la Compra</h2>
+
+@if (TempData["ErrorStock"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>¡Aviso!</strong> @TempData["ErrorStock"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<table class="table table-hover table-striped align-middle shadow-sm bg-white rounded text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Imagen</th>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var linea in Model.Lineas)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(linea.Producto.Imagen))
+                    {
+                        string rutaImagen = linea.Producto.Imagen.StartsWith("http") ? linea.Producto.Imagen : Url.Content("~/Content/Images/" + linea.Producto.Imagen);
+                        <img src="@rutaImagen" alt="@linea.Producto.Nombre" style="width: 150px; height: 150px; object-fit: contain; border-radius: 5px; border: 1px solid #eee;" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/60?text=Sin+Foto" style="width: 60px; height: 60px; object-fit: contain; border-radius: 5px;" />
+                    }
+                </td>
+
+                <td><strong>@linea.Producto.Nombre</strong></td>
+                <td>@linea.Producto.Precio.ToString("c")</td>
+                <td>
+                    @using (Html.BeginForm("ActualizarCantidad", "CarritoCompra", FormMethod.Post, new { style = "display:inline;" }))
+                    {
+                        <input type="hidden" name="productoId" value="@linea.Producto.Id" />
+                        <input type="number" name="nuevaCantidad" value="@linea.Cantidad"
+                               min="1" max="@linea.Producto.Cantidad"
+                               class="form-control text-center mx-auto"
+                               style="width: 80px; display:inline-block;"
+                               onchange="this.form.submit();" />
+                    }
+                </td>
+                <td><strong>@((linea.Producto.Precio * linea.Cantidad).ToString("c"))</strong></td>
+                <td>
+                    @Html.ActionLink("❌ Quitar", "Eliminar", "CarritoCompra", new { productoId = linea.Producto.Id }, new { @class = "btn btn-outline-danger btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="table-light">
+            <td colspan="4" class="text-end" style="font-size: 1.2em;"><strong>Total a Pagar:</strong></td>
+            <td style="font-size: 1.2em; color: #198754;"><strong>@Model.ObtenerTotal().ToString("c")</strong></td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
+
+<div class="d-flex justify-content-between mt-4">
+    @Html.ActionLink("⬅️ Seguir Comprando", "Index", "Productos", null, new { @class = "btn btn-outline-secondary" })
+    @Html.ActionLink("Finalizar Pedido 💳", "Checkout", "Pedido", null, new { @class = "btn btn-success btn-lg px-5 shadow" })
+</div>

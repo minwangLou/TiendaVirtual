@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="33004b5d88314cef9812f08a8979e7e6" Name="Diagram1" >
+        <EntityTypeShape EntityType="Model1.PedidoDetalle" Width="1.5" PointX="4.875" PointY="3.5" />
+        <EntityTypeShape EntityType="Model1.Pedido" Width="1.5" PointX="7.625" PointY="3.75" />
+        <EntityTypeShape EntityType="Model1.Producto" Width="1.5" PointX="2" PointY="3.5" />
+        <EntityTypeShape EntityType="Model1.StockAlert" Width="1.5" PointX="2.125" PointY="6.875" />
+        <AssociationConnector Association="Model1.FK_PedidoDetalle_Pedido" />
+        <AssociationConnector Association="Model1.FK_PedidoDetalle_Producto" />
+        <AssociationConnector Association="Model1.FK_StockAlert_Producto" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

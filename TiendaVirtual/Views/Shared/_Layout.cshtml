@@ -1,0 +1,62 @@
+﻿@using System.Configuration
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Mi Tienda Virtual</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Mi Tienda", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+
+                    @if (User.Identity.Name != ConfigurationManager.AppSettings["AdminEmail"])
+                    {
+                        <li class="nav-item">@Html.ActionLink("Tienda", "Index", "Productos", new { area = "" }, new { @class = "nav-link" })</li>
+                        <li class="nav-item">@Html.ActionLink("🛒 Mi Carrito", "Index", "CarritoCompra", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        if (User.Identity.Name == ConfigurationManager.AppSettings["AdminEmail"])
+                        {
+                            <li class="nav-item">@Html.ActionLink("⚙️ Gestión de Producto", "Index", "AdminProductos", new { area = "" }, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("⚠️ Alertas Stock", "AlertasStock", "AdminProductos", new { area = "" }, new { @class = "nav-link" })</li>
+                        }
+
+                        <li class="nav-item">@Html.ActionLink("📦 Pedidos", "Index", "Pedido", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                </ul>
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content" style="min-height: 80vh; margin-top: 30px;">
+        @RenderBody()
+    </div>
+
+    <footer class="text-center mt-5 p-4" style="background-color: #f8f9fa; color: #6c757d; border-top: 1px solid #e0e0e0;">
+        <div class="container">
+            <p class="mb-0">&copy; @DateTime.Now.Year - Desarrollo de Aplicaciones Web. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

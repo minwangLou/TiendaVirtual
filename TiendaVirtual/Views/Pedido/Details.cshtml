@@ -1,0 +1,44 @@
+﻿@model TiendaVirtual.Models.Pedido
+<h2>Detalles del Pedido #@Model.Id</h2>
+<hr />
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <p><strong>Fecha de compra:</strong> @Model.Fecha.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Comprador:</strong> @Model.CorreoUsuario</p>
+    </div>
+</div>
+
+<h4>Productos Comprados</h4>
+<table class="table table-bordered">
+    <thead style="background-color: #f8f9fa;">
+        <tr>
+            <th>Producto</th>
+            <th>Precio Unitario</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var linea in Model.PedidoDetalles)
+        {
+            <tr>
+                <td>@(linea.Producto != null ? linea.Producto.Nombre : "Producto Eliminado")</td>
+                <td>@linea.PrecioUnitario.ToString("c")</td>
+                <td>@linea.Cantidad</td>
+                <td>@((linea.PrecioUnitario * linea.Cantidad).ToString("c"))</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-right"><strong>TOTAL PAGADO:</strong></td>
+            <td><strong>@Model.PrecioTotal.ToString("c")</strong></td>
+        </tr>
+    </tfoot>
+</table>
+
+<p>
+    @Html.ActionLink("⬅️ Volver a mis pedidos", "Index", null, new { @class = "btn btn-default" })
+</p>
+
